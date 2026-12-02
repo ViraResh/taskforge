@@ -12,6 +12,12 @@ interface ColumnProps {
     onTaskClick: (task: Task) => void;
 }
 
+const statusColors: Record<TaskStatus, string> = {
+    todo: 'bg-slate-500',
+    inProgress: 'bg-blue-500',
+    done: 'bg-green-500',
+};
+
 function Column({
                     title,
                     status,
@@ -35,9 +41,21 @@ function Column({
                 isOver ? 'bg-blue-100' : 'bg-slate-200'
             }`}
         >
-            <h2 className="text-lg font-semibold mb-4">
-                {title}
-            </h2>
+            <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                <span
+                    className={`h-2.5 w-2.5 rounded-full ${statusColors[status]}`}
+                />
+
+                            <h2 className="font-semibold text-slate-700">
+                                {title}
+                            </h2>
+                        </div>
+
+                <span className="min-w-7 rounded-md bg-white px-2 py-1 text-center text-xs font-semibold text-slate-600">
+                    {tasks.length}
+                </span>
+            </div>
 
 
             <div className="flex flex-1 flex-col gap-3">
