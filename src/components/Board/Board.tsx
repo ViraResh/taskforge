@@ -6,6 +6,9 @@ import TaskCardPreview from '../TaskCard/TaskCardPreview';
 import type { Task, TaskStatus } from '../../types/task.types';
 import TaskDetailsDrawer from '../TaskDetailsDrawer/TaskDetailsDrawer';
 
+import BoardFilters from '../BoardFilters/BoardFilters';
+import { useTaskFilters } from '../../hooks/useTaskFilters';
+
 import {
     DndContext,
     DragOverlay,
@@ -30,6 +33,8 @@ interface BoardProps {
 }
 
 function Board({ tasks, setTasks }: BoardProps) {
+    const { filters, setFilters, filteredTasks } =
+        useTaskFilters(tasks);
     const [isDragging, setIsDragging] = useState(false);
     const [activeTask, setActiveTask] = useState<Task | null>(null);
 
@@ -186,6 +191,10 @@ function Board({ tasks, setTasks }: BoardProps) {
                 </button>
             </div>
 
+            <BoardFilters
+                filters={filters}
+                onChange={setFilters}
+            />
             <DndContext
                 onDragStart={handleDragStart}
                 onDragEnd={handleDragEnd}
@@ -198,7 +207,7 @@ function Board({ tasks, setTasks }: BoardProps) {
                     <Column
                         title="To Do"
                         status="todo"
-                        tasks={tasks.filter(
+                        tasks={filteredTasks.filter(
                             (task) => task.status === 'todo'
                         )}
                         onStatusChange={handleStatusChange}
@@ -209,7 +218,7 @@ function Board({ tasks, setTasks }: BoardProps) {
                     <Column
                         title="In Progress"
                         status="inProgress"
-                        tasks={tasks.filter(
+                        tasks={filteredTasks.filter(
                             (task) => task.status === 'inProgress'
                         )}
                         onStatusChange={handleStatusChange}
@@ -220,7 +229,7 @@ function Board({ tasks, setTasks }: BoardProps) {
                     <Column
                         title="Done"
                         status="done"
-                        tasks={tasks.filter(
+                        tasks={filteredTasks.filter(
                             (task) => task.status === 'done'
                         )}
                         onStatusChange={handleStatusChange}
